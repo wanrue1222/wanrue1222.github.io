@@ -40,14 +40,6 @@ window.STORY = {
 
   /* ---------- Part 3: The gap ---------- */
   gap: {
-    // a. Reader vote. The choice stays in memory only (a JS variable).
-    vote: {
-      question: "Who should have been responsible?",
-      options: ["Contractors", "Regulators", "Government", "Owners"],
-      response: "You chose {choice}. [TODO: short response to the reader's choice]",
-      hint: "Choose one to continue.",
-    },
-
     // b. 2x2 chart
     matrix: {
       title: "Power and responsibility",

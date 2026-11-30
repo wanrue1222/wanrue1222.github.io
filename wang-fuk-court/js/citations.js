@@ -20,9 +20,9 @@ window.CITATIONS = {
   "legco-2018-ssf":             "Legislative Council Research Office, 2018",
   "legco-2020-revenue":         "Legislative Council Research Office, 2020",
   "newsgov-2025-hos":           "news.gov.hk, 2025",
-  "chinadaily-2026-wait":       "China Daily HK, 2026",
+  "chinadaily-2026-wait":       "China Daily Hong Kong, 2026a",
   "hkgov-2025-bhu":             "Hong Kong Government, 2025",
-  "clic-mbis":                  "Community Legal Information Centre, n.d.",
+  "clic-mbis":                  "Community Legal Information Centre, n.d.-a",
   "wiki-kwongfuk":              "Wikipedia, n.d.",
   "hk01-2025-census":           "HK01, 2025",
   "hkfp-2025-timeline":         "Hong Kong Free Press, 2025",
@@ -44,7 +44,7 @@ window.CITATIONS = {
   "star-2026-passball":         "The Star, 2026b",
   "standard-2026-50arrested":   "The Standard, 2026c",
   "rthk-2026-charges":          "RTHK, 2026b",
-  "scmp-2026-honour":           "SCMP, 2026a",
+  "scmp-2026-honour":           "South China Morning Post, 2026a",
   "dimsum-2026-criminalise":    "Dimsum Daily, 2026b",
   "hkgov-2026-bmo":             "Hong Kong Government, 2026",
 
@@ -58,9 +58,9 @@ window.CITATIONS = {
   "udn-2026-kong":              "UDN, 2026b",
   "star-2026-donttell":         "The Star, 2026c",
   // from the building cross-section
-  "scmp-2025-infographic":      "SCMP, 2025",
-  "scmp-2026-checks":           "SCMP, 2026b",
-  "scmp-2026-multimedia":       "SCMP, 2026c",
+  "scmp-2025-infographic":      "South China Morning Post, 2025",
+  "scmp-2026-checks":           "South China Morning Post, 2026c",
+  "scmp-2026-multimedia":       "South China Morning Post, 2026d",
   "bbc-2025-whatweknow":        "BBC News, 2025",
   "kwan-2025-whatweknow":       "Kwan, 2025",
 
@@ -76,6 +76,15 @@ window.CITATIONS = {
   "newsgov-2026-buyout":        "news.gov.hk, 2026",
   "standard-2025-ho":           "The Standard, 2025",
   "rthk-2026-ho":               "RTHK, 2026a",
+
+  // ----- Recommendations (My proposal in #realign) -----
+  "bd-bmg-ch4":                 "Buildings Department, n.d.-c",
+  "standard-2026-thresholds":   "The Standard, 2026h",
+  "chinadaily-2026-bmo":        "China Daily Hong Kong, 2026b",
+  "standard-2026-ura":          "The Standard, 2026i",
+  "scmp-2026-ura":              "South China Morning Post, 2026b",
+  "tvb-2026-smarttender":       "TVB News, 2026",
+  "clic-elderly-grant":         "Community Legal Information Centre, n.d.-b",
 
   // ----- The memorial (the two official lists in MEMORIAL.sources) -----
   "hkfp-2026-victims":          "Hong Kong Free Press, 2026",

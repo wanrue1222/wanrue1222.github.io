@@ -140,18 +140,17 @@
 
     <!-- =============================================================
          PART 3. THE GAP
-         The vote opens the section; everything in #gap-reveal appears after a choice.
+         Everything is visible on load: answer paragraph, then the findings in order.
          ============================================================= -->
     <section id="gap" class="section part" aria-labelledby="gap-title">
       <div class="container">
         <span class="eyebrow ember">Part 3</span>
         <h2 class="section-title" id="gap-title">The gap</h2>
         <p class="part-question">What happened when power and responsibility were separated?</p>
+        <!-- a. Short answer -->
+        <p class="part-lead" id="gap-lead">Responsibility went to the owners. Power over the works stayed with the consultant and contractors they hired, and the power to check those firms stayed with the government. Nobody held both.</p>
 
-        <!-- a. Reader vote (kept in memory only; nothing is saved or sent) -->
-        <div id="gap-vote"></div>
-
-        <div id="gap-reveal" class="reveal">
+        <div id="gap-findings">
           <!-- b. 2x2 chart: power vs. responsibility -->
           <div id="gap-matrix"></div>
           <!-- c. The chain of responsibility (pills + 3 tiers + node panel) -->
@@ -192,11 +191,8 @@
         <div class="proposal" aria-labelledby="proposal-title">
           <span class="eyebrow scaffold">My proposal</span>
           <h3 class="proposal-statement" id="proposal-title">Put power and responsibility back together</h3>
-          <ol class="recs">
-            <li><h4>[TODO: proposal 1]</h4><p>[TODO: one or two sentences]</p></li>
-            <li><h4>[TODO: proposal 2]</h4><p>[TODO: one or two sentences]</p></li>
-            <li><h4>[TODO: proposal 3]</h4><p>[TODO: one or two sentences]</p></li>
-          </ol>
+          <!-- Intro, three cards, summary table and closing line: js/proposal-data.js → buildProposal() in main.js -->
+          <div id="proposal-root"></div>
         </div>
       </div>
     </section>
@@ -213,6 +209,7 @@
   <script src="js/who-failed-data.js"></script>
   <script src="js/law-data.js"></script>
   <script src="js/story-data.js"></script>
+  <script src="js/proposal-data.js"></script>
   <script src="js/media-data.js"></script>
   <script src="js/media.js"></script>
   <script src="js/main.js"></script>

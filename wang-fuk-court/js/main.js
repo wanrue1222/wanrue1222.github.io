@@ -22,7 +22,7 @@
    8. Timeline (Part 0, key events + "Show full timeline")
    9. Part 1: entry cards, TheoryCard component, Part 2 lead
    10. Cross-section (Part 2), chain + node panel, owners, closing (Part 3)
-   11. Part 3: vote, 2x2 chart, who paid · Part 4: scorecard, trade-off
+   11. Part 3: 2x2 chart, who paid · Part 4: scorecard, trade-off
    12. Start everything
    ===================================================================== */
 
@@ -1056,42 +1056,14 @@ function buildWfClosing(K) {
 
 
 /* ---------------------------------------------------------------------
-   11. PART 3: THE GAP (vote, 2x2 chart, who paid) + PART 4: REALIGNING?
+   11. PART 3: THE GAP (2x2 chart, who paid) + PART 4: REALIGNING?
    Data: STORY.gap, STORY.realign (js/story-data.js), LAW.reforms.tradeoff
    --------------------------------------------------------------------- */
-
-// The reader's vote is kept in this variable only: nothing is saved or sent.
-let readerVote = null;
 
 function buildGap() {
   const S = window.STORY;
   if (!S || !$("#gap")) return;
   const G = S.gap;
-
-  // ----- a. Vote: opens the section -----
-  const voteBox = $("#gap-vote");
-  const reveal = $("#gap-reveal");
-  if (voteBox && reveal) {
-    voteBox.innerHTML = `
-      <div class="gap-vote">
-        <h3 class="gap-vote__q" id="vote-q">${esc(G.vote.question)}</h3>
-        <div class="vote" role="group" aria-labelledby="vote-q">
-          ${G.vote.options.map(o => `<button type="button" class="vote__btn" data-vote="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join("")}
-        </div>
-        <p class="vote-result" id="vote-result" aria-live="polite">${esc(G.vote.hint)}</p>
-      </div>`;
-    reveal.hidden = true;            // hidden only when JS runs, so no-JS readers see everything
-    const buttons = $$(".vote__btn", voteBox);
-    buttons.forEach(btn => btn.addEventListener("click", () => {
-      readerVote = btn.dataset.vote;
-      buttons.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-      $("#vote-result").textContent = G.vote.response.replace("{choice}", readerVote);
-      if (reveal.hidden) {
-        reveal.hidden = false;
-        reveal.classList.add("is-revealed");
-      }
-    }));
-  }
 
   // ----- b. 2x2 chart: an SVG frame (axes + dividers) with HTML labels on top,
   //          so the labels stay readable and keyboard-focusable at 375px -----
@@ -1203,6 +1175,60 @@ function buildRealign() {
 
 
 /* ---------------------------------------------------------------------
+   11b. MY PROPOSAL (data: window.PROPOSAL in js/proposal-data.js)
+   Intro line, three numbered cards (five labelled parts each),
+   a summary table (stacked cards on phones) and a closing line.
+   --------------------------------------------------------------------- */
+function buildProposal() {
+  const P = window.PROPOSAL;
+  const root = $("#proposal-root");
+  if (!P || !root) return;
+  const L = P.labels;
+  const part = (key, inner) => `
+    <section class="pp-part pp-part--${key}">
+      <h5 class="pp-label">${esc(L[key])}</h5>
+      ${inner}
+    </section>`;
+
+  root.innerHTML = `
+    <p class="pp-intro">${esc(P.intro)}</p>
+    <ol class="pp-cards">
+      ${P.cards.map((c, i) => `
+        <li class="pp-card">
+          <article aria-labelledby="pp-title-${i + 1}">
+            <header class="pp-card__head">
+              <span class="pp-num" aria-hidden="true">${i + 1}</span>
+              <h4 class="pp-title" id="pp-title-${i + 1}"><span class="sr-only">Recommendation ${i + 1}: </span>${esc(c.title)}</h4>
+            </header>
+            ${part("problem", `<p>${richHTML(c.problem)}</p>`)}
+            ${part("already", `<p>${richHTML(c.already)}</p>`)}
+            ${part("recommend", `<ul>${c.recommend.map(r => `<li>${richHTML(r)}</li>`).join("")}</ul>`)}
+            ${part("why", `<p>${richHTML(c.why)}</p>`)}
+            ${part("tradeoff", `<p>${richHTML(c.tradeoff)}</p>`)}
+          </article>
+          ${c.note ? `<p class="pp-note">${esc(c.note)}</p>` : ""}
+        </li>`).join("")}
+    </ol>
+
+    <div class="hs-table-wrap pp-summary">
+      <table class="hs-table pp-table">
+        <caption class="sr-only">${esc(P.summary.caption)}</caption>
+        <thead><tr>${P.summary.columns.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${P.summary.rows.map(r => `
+            <tr>
+              <th scope="row">${esc(r[0])}</th>
+              ${r.slice(1).map((cell, j) => `<td data-col="${esc(P.summary.columns[j + 1])}">${esc(cell)}</td>`).join("")}
+            </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="pp-closing">${esc(P.closing)}</p>`;
+}
+
+
+/* ---------------------------------------------------------------------
    12. START EVERYTHING
    Order matters: build HTML first, then set up Scrollama on it.
    --------------------------------------------------------------------- */
@@ -1217,6 +1243,7 @@ buildResponsible();
 buildWhoFailed();
 buildGap();
 buildRealign();
+buildProposal();
 renderTheoryCards();
 
 setupScrolly(".statement");
