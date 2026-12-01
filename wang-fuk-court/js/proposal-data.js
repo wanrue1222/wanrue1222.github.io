@@ -70,6 +70,4 @@ window.PROPOSAL = {
       ["3. Prevent bid-rigging", "No price checks, hidden records, pre-announced inspections", "Criminalising bid-rigging", "Reference prices, public records, surprise inspections", "Gives owners the information to check professionals"],
     ],
   },
-
-  closing: "The fire did not happen because owners failed to take responsibility. It happened because they were given responsibility without power.",
 };

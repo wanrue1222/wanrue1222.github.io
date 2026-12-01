@@ -122,7 +122,7 @@ window.HOUSING = {
       { text: "Owners approved a renovation of about HK$330 million, roughly HK$150,000–190,000 per household", cite: ["hkfp-2025-timeline", "wfc-archive"] },
       { text: "36.6% of residents were 65 or older (Hong Kong average: 19.5%); median age 56.6", cite: [{ id: "hk01-2025-census", suffix: ", citing the 2021 Census" }] },
     ],
-    // TODO: verify in a Housing Authority source that Kwong Fuk Estate is still fully public rental housing
+    // VERIFY: verify in a Housing Authority source that Kwong Fuk Estate is still fully public rental housing
     contrast: [
       { name: "Kwong Fuk Estate", nameZh: "廣福邨", note: "next door",
         text: "Completed 1983. Public rental housing. The Housing Authority is responsible for its aging buildings." },

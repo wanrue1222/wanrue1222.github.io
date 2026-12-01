@@ -51,7 +51,7 @@ window.WHO_FAILED = {
         why: "Who checked the materials? Owners hired the contractor, but nobody independent verified the netting.",
         cite: ["bbc-2025-whatweknow", "scmp-2026-checks"] },
 
-      // TODO: verify in the SCMP article that the foam boards were fixed over the WINDOWS.
+      // VERIFY: verify in the SCMP article that the foam boards were fixed over the WINDOWS.
       // (Fortune says Styrofoam spread the fire through corridors, but not where it was fixed.)
       { n: 3, x: 395, y: 330, title: "Foam boards over the windows",
         body: "During renovation, polystyrene foam boards were fixed over windows to protect them. Foam is highly flammable, so every window became another source of fuel.",
@@ -73,7 +73,7 @@ window.WHO_FAILED = {
         why: "Small decisions by hired workers disabled a safety system that residents had paid for.",
         cite: ["star-2026-donttell"] },
 
-      // TODO: the "nearly 40% aged 65 or above" figure was NOT found in the Fortune article.
+      // VERIFY: the "nearly 40% aged 65 or above" figure was NOT found in the Fortune article.
       // Check the SCMP multimedia series, or use HK01 (36% elderly, 2021 Census) instead.
       { n: 7, x: 355, y: 170, title: "Who lived here",
         body: "Close to 2,000 flats housed nearly 5,000 people. Nearly 40% of residents were aged 65 or above, and many were at home when the fire started.",
@@ -135,16 +135,16 @@ window.WHO_FAILED = {
 
       { id: "fsd", tier: "gov", node: "Fire Services Department",
         name: "Fire Services Department", nameZh: "消防處",
-        // TODO: no source yet for this role description.
+        // VERIFY: no source yet for this role description.
         supposed: { text: "Oversee fire safety systems." },
         happened: { text: "Named in the inquiry report. Before the fire, shutting down a building's fire systems did not require its approval; that rule was added only after the fire.",
                     cite: ["edn-2026-report", "standard-2026-reform"] },
         status: { text: "Named in inquiry report" } },
 
-      // TODO: verify the "16 inspections" figure in the HKFP timeline before publishing.
+      // VERIFY: verify the "16 inspections" figure in the HKFP timeline before publishing.
       { id: "labour", tier: "gov", node: "Labour Department",
         name: "Labour Department", nameZh: "勞工處",
-        // TODO: no source yet for this role description.
+        // VERIFY: no source yet for this role description.
         supposed: { text: "Enforce workplace safety on construction sites." },
         happened: { text: "Inspected the site 16 times from July 2024, the last about a week before the fire. Residents complained about falling bamboo and stones and workers smoking; complaints were passed between departments.",
                     cite: ["hkfp-2025-timeline", "udn-2026-kong", "star-2026-passball"] },
@@ -159,7 +159,7 @@ window.WHO_FAILED = {
 
       { id: "consultant", tier: "hired", node: "Consultant", nodeSub: "Will Power",
         name: "Consultant: Will Power Architects", nameZh: "鴻毅",
-        // TODO: no source yet for this role description.
+        // VERIFY: no source yet for this role description.
         supposed: { text: "Supervise the contractor on the owners' behalf." },
         happened: { text: "The inquiry found it failed to supervise the contractor and approved openings cut into fire-rated staircases. Prosecutors allege it hid the contractor's litigation record and inflated its tender score.",
                     cite: ["standard-2026-inquiry", "rthk-2026-charges"] },
@@ -167,7 +167,7 @@ window.WHO_FAILED = {
 
       { id: "contractor", tier: "hired", node: "Main contractor", nodeSub: "Prestige",
         name: "Main contractor: Prestige Construction & Engineering", nameZh: "宏業",
-        // TODO: no source yet for this role description.
+        // VERIFY: no source yet for this role description.
         supposed: { text: "Carry out the works to safety standards." },
         happened: { text: "The inquiry found gross negligence: suspected forged netting certificates, concealed failed combustion tests, deleted inspection footage, cheaper non-fire-retardant material swapped in, and worker smoking left uncontrolled. All eight blocks were wrapped in netting and foam boards for over a year.",
                     cite: ["standard-2026-inquiry"] },
@@ -175,7 +175,7 @@ window.WHO_FAILED = {
 
       { id: "inspector", tier: "hired", node: "Registered inspector",
         name: "Registered inspector", nameZh: "註冊檢驗人員",
-        // TODO: no source yet for this role description.
+        // VERIFY: no source yet for this role description.
         supposed: { text: "Use professional credentials to certify the works were safe." },
         happened: { text: "The inquiry found the firms used a nominal inspector and other figurehead professionals to sign statutory filings, creating an appearance of compliance.",
                     cite: ["standard-2026-inquiry", "dimsum-2026-chief"] },
@@ -183,16 +183,16 @@ window.WHO_FAILED = {
 
       { id: "estate", tier: "hired", node: "Estate manager", nodeSub: "ISS EastPoint",
         name: "Estate manager: ISS EastPoint", nameZh: null,
-        // TODO: no source yet for this role description.
+        // VERIFY: no source yet for this role description.
         supposed: { text: "Run the estate's day-to-day management." },
         happened: { text: "An electrician, following the contractor's instruction and knowing he was not authorised, switched off a main switch to drain water tanks. He did not know it also cut power to the whole fire alarm system.",
                     cite: ["star-2026-donttell"] },
         status: { text: "Criticised at the inquiry hearings" } },
 
-      // TODO: confirm Victory is the same "fire services contractor" that made the 16 shutdown applications.
+      // VERIFY: confirm Victory is the same "fire services contractor" that made the 16 shutdown applications.
       { id: "fire-contractor", tier: "hired", node: "Fire contractor", nodeSub: "Victory",
         name: "Fire contractor: Victory", nameZh: null,
-        // TODO: no source yet for this role description.
+        // VERIFY: no source yet for this role description.
         supposed: { text: "Maintain the estate's fire safety systems." },
         happened: { text: "The estate's fire services contractor applied 16 separate times to shut down fire equipment; hydrants and alarms were still off when the fire broke out. A week before the fire, a director found the main switch off and only told staff to inform the estate manager. He told the inquiry his trade had an attitude of not telling others how to do their jobs.",
                     cite: ["standard-2026-systemic", "star-2026-donttell"] },

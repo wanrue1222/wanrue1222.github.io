@@ -77,6 +77,7 @@ const NAV = [
   { label: "Power",       id: "power" },
   { label: "The gap",     id: "gap" },
   { label: "Realigning?", id: "realign" },
+  { label: "Conclusion",  id: "conclusion" },
 ];
 
 function buildHeader() {
@@ -150,17 +151,17 @@ function buildFooter() {
       <div class="container">
         <section class="footer-methods" aria-labelledby="footer-methods-title">
           <h2 id="footer-methods-title">Methods</h2>
-          <p>${esc(f.methods || "[TODO: methods]")}</p>
+          <p>${esc(f.methods || "")}</p>
         </section>
         ${t ? `<div class="footer-theory">${theoryCardHTML(t.methods, { title: t.methodsTitle, headingTag: "h2" })}</div>` : ""}
         <div class="footer-grid footer-grid--3">
           <section>
             <h2>About</h2>
-            <p>${esc(f.about || "[TODO: about]")}</p>
+            <p>${esc(f.about || "")}</p>
           </section>
           <section>
             <h2>Ethics</h2>
-            <p>${esc(f.ethics || "[TODO: ethics note]")}</p>
+            <p>${esc(f.ethics || "")}</p>
           </section>
           <section>
             <h2>Sources</h2>
@@ -170,7 +171,7 @@ function buildFooter() {
         </div>
         <div class="footer-bottom">
           <span>Ownership Without Power: The Wang Fuk Court Fire</span>
-          <span>[TODO: year / license / contact]</span>
+          <span>© 2026 Wanru (Rue) Huang. Text and graphics by the author. Photos, video and quotations belong to their sources, credited where they appear.</span>
         </div>
       </div>
     </footer>`;
@@ -459,7 +460,7 @@ function watchHero() {
   update();
 }
 
-// Fill <... data-cite="id1,id2"> with (Author, Year) links (statements in #fire)
+// Fill <... data-cite="id1,id2"> with (Author, Year) links (intro in #fire)
 function fillDataCites() {
   $$("[data-cite]").forEach(el => {
     const ids = el.dataset.cite.split(",").map(x => x.trim()).filter(Boolean);
@@ -1177,7 +1178,7 @@ function buildRealign() {
 /* ---------------------------------------------------------------------
    11b. MY PROPOSAL (data: window.PROPOSAL in js/proposal-data.js)
    Intro line, three numbered cards (five labelled parts each),
-   a summary table (stacked cards on phones) and a closing line.
+   and a summary table (stacked cards on phones).
    --------------------------------------------------------------------- */
 function buildProposal() {
   const P = window.PROPOSAL;
@@ -1222,9 +1223,28 @@ function buildProposal() {
             </tr>`).join("")}
         </tbody>
       </table>
-    </div>
+    </div>`;
+}
 
-    <p class="pp-closing">${esc(P.closing)}</p>`;
+
+/* ---------------------------------------------------------------------
+   11c. PART 5: CONCLUSION (data: STORY.conclusion in js/story-data.js)
+   Three lead paragraphs, a closing line, and a link that opens the memorial.
+   --------------------------------------------------------------------- */
+function buildConclusion() {
+  const K = window.STORY && window.STORY.conclusion;
+  const box = $("#conclusion-body");
+  if (!K || !box) return;
+  box.innerHTML = `
+    ${K.paragraphs.map(p => `<p class="part-lead conclusion__p">${richHTML(p)}</p>`).join("")}
+    <p class="conclusion__closing">${esc(K.closing)}</p>
+    <p class="conclusion__names">
+      <button type="button" class="link-button" id="conclusion-names" aria-haspopup="dialog" aria-controls="memorial">${esc(K.memorialLink)}</button>
+    </p>`;
+  const btn = $("#conclusion-names");
+  btn.addEventListener("click", () => {
+    if (typeof window.openMemorial === "function") window.openMemorial(btn);
+  });
 }
 
 
@@ -1244,7 +1264,7 @@ buildWhoFailed();
 buildGap();
 buildRealign();
 buildProposal();
+buildConclusion();
 renderTheoryCards();
 
-setupScrolly(".statement");
 setupScrolly(".tl-node", { offset: 0.6 });

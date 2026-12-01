@@ -2,7 +2,7 @@
    data.js: shared story content that main.js turns into HTML.
    Loaded on EVERY page (index, subpages, sources).
    Edit the text here; you should not need to touch main.js.
-   Tip: in VS Code, search the whole project for "TODO" (Cmd+Shift+F).
+   Tip: in VS Code, search the whole project for "VERIFY" (Cmd+Shift+F) to find facts still to check.
 
    CITATIONS: cite: ["id", ...] uses the ids in js/citations.js.
    Inside running text, write {cite:id1,id2} where the citation goes.
@@ -16,8 +16,8 @@
           false = shown only after "Show full timeline"
    text:  the event, one sentence
    cite:  citation ids (js/citations.js); every event has one
-   media (optional): the id of an item in js/media-data.js, e.g. "scaffolding".
-     It appears only once that item is complete (no TODO left).
+   media (optional): the id of an item in js/media-data.js, e.g. "sale-1983".
+     It appears only once that item is complete (all required fields filled).
    links (optional): [{ label: "Text", url: "https://..." }]
    --------------------------------------------------------------------- */
 const TIMELINE = [
@@ -45,7 +45,7 @@ const TIMELINE = [
     cite: ["wfc-archive"] },
   { phase: "before", key: true,  date: "Jul 2024",
     text: "Works begin; all 8 blocks are wrapped in bamboo scaffolding and green netting.",
-    cite: ["wfc-archive"], media: "scaffolding" },
+    cite: ["wfc-archive"] },
   { phase: "before", key: true,  date: "Sep 2024",
     text: "More than 1,000 owners attend a special meeting and remove the entire owners' corporation. The contract stands.",
     cite: ["sixthtone-2025"] },
@@ -59,12 +59,12 @@ const TIMELINE = [
   // ----- DURING -----
   { phase: "during", key: true,  date: "26 Nov 2025, 2:51 pm",
     text: "Fire starts low on Wang Cheong House and climbs four floors in about two minutes.",
-    cite: ["standard-2026-spread"], media: "fire-video" },
-  // TODO: verify exact alarm times (No.4 at 15:34, No.5 at 18:22) in the HKFP timeline
+    cite: ["standard-2026-spread"] },
+  // VERIFY: verify exact alarm times (No.4 at 15:34, No.5 at 18:22) in the HKFP timeline
   { phase: "during", key: false, date: "26 Nov 2025, evening",
     text: "Fire raised to the highest alarm level as it spreads across the estate.",
     cite: ["hkfp-2025-timeline"] },
-  // TODO: verify duration (~43 hours) before adding it
+  // VERIFY: verify duration (~43 hours) before adding it
   { phase: "during", key: true,  date: "26–28 Nov 2025",
     text: "Seven of eight towers burn. Firefighter Ho Wai-ho, 37, dies.",
     cite: ["standard-2025-ho", "rthk-2026-ho"] },
@@ -90,7 +90,7 @@ const TIMELINE = [
     cite: ["standard-2026-50arrested"] },
   { phase: "after", key: true,  date: "29 Oct 2026",
     text: "Inquiry report published. The main contractor and consultant are held chiefly responsible; four government departments share responsibility. Officials apologise; the Secretary for Housing resigns.",
-    cite: ["dimsum-2026-chief", "standard-2026-deficiencies"], media: "report-video" },
+    cite: ["dimsum-2026-chief", "standard-2026-deficiencies"] },
   { phase: "after", key: false, date: "Nov 2026",
     text: "A new Public Housing Building Control Section replaces the ICU.",
     cite: ["standard-2026-reform"] },
@@ -124,14 +124,8 @@ const THEORY = {
    MEDIA QUOTES (no longer shown on index.html; kept for later use)
    layer: "direct", "oversight" or "structural"
    --------------------------------------------------------------------- */
-const QUOTES = [
-  { layer: "direct",     quote: "[TODO: quote]", outlet: "[TODO: outlet]", date: "[TODO: date]", url: "#" },
-  { layer: "oversight",  quote: "[TODO: quote]", outlet: "[TODO: outlet]", date: "[TODO: date]", url: "#" },
-  { layer: "structural", quote: "[TODO: quote]", outlet: "[TODO: outlet]", date: "[TODO: date]", url: "#" },
-  { layer: "direct",     quote: "[TODO: quote]", outlet: "[TODO: outlet]", date: "[TODO: date]", url: "#" },
-  { layer: "structural", quote: "[TODO: quote]", outlet: "[TODO: outlet]", date: "[TODO: date]", url: "#" },
-  { layer: "oversight",  quote: "[TODO: quote]", outlet: "[TODO: outlet]", date: "[TODO: date]", url: "#" },
-];
+// Format: { layer: "direct", quote: "...", outlet: "...", date: "...", url: "https://..." }
+const QUOTES = [];
 
 /* The old "system" towers and 2x2 chart data were replaced:
    - entry cards, 2x2 chart, reform scorecard → js/story-data.js

@@ -21,7 +21,7 @@ window.CITATIONS = {
   "legco-2020-revenue":         "Legislative Council Research Office, 2020",
   "newsgov-2025-hos":           "news.gov.hk, 2025",
   "chinadaily-2026-wait":       "China Daily Hong Kong, 2026a",
-  "hkgov-2025-bhu":             "Hong Kong Government, 2025",
+  "hkgov-2025-bhu":             "Hong Kong Government, 2025b",
   "clic-mbis":                  "Community Legal Information Centre, n.d.-a",
   "wiki-kwongfuk":              "Wikipedia, n.d.",
   "hk01-2025-census":           "HK01, 2025",
@@ -58,9 +58,9 @@ window.CITATIONS = {
   "udn-2026-kong":              "UDN, 2026b",
   "star-2026-donttell":         "The Star, 2026c",
   // from the building cross-section
-  "scmp-2025-infographic":      "South China Morning Post, 2025",
-  "scmp-2026-checks":           "South China Morning Post, 2026c",
-  "scmp-2026-multimedia":       "South China Morning Post, 2026d",
+  "scmp-2025-infographic":      "South China Morning Post, 2025a",
+  "scmp-2026-checks":           "South China Morning Post, 2026b",
+  "scmp-2026-multimedia":       "South China Morning Post, 2026c",
   "bbc-2025-whatweknow":        "BBC News, 2025",
   "kwan-2025-whatweknow":       "Kwan, 2025",
 
@@ -70,8 +70,12 @@ window.CITATIONS = {
   "devb-mbi":                   "Development Bureau, n.d.",
   "lau-2013":                   "Lau, 2013",
 
-  // ----- The fire and its aftermath (timeline, statements) -----
+  // ----- The fire and its aftermath (intro and timeline in #fire) -----
   "cp24-2026":                  "CP24, 2026",
+  "hkgov-2025-mourns":          "Hong Kong Government, 2025a",
+  "aljazeera-2025":             "Power, 2025",
+  "scmp-2025-injured":          "South China Morning Post, 2025b",
+  "scmp-2026-cigarette":        "South China Morning Post, 2026e",
   "caixin-2025":                "Caixin Global, 2025",
   "newsgov-2026-buyout":        "news.gov.hk, 2026",
   "standard-2025-ho":           "The Standard, 2025",
@@ -82,7 +86,7 @@ window.CITATIONS = {
   "standard-2026-thresholds":   "The Standard, 2026h",
   "chinadaily-2026-bmo":        "China Daily Hong Kong, 2026b",
   "standard-2026-ura":          "The Standard, 2026i",
-  "scmp-2026-ura":              "South China Morning Post, 2026b",
+  "scmp-2026-ura":              "South China Morning Post, 2026d",
   "tvb-2026-smarttender":       "TVB News, 2026",
   "clic-elderly-grant":         "Community Legal Information Centre, n.d.-b",
 

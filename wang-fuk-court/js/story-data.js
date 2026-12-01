@@ -4,7 +4,7 @@
    separated at Wang Fuk Court, and who paid for it?
 
    Section map (index.html):
-     #fire         The fire           (hero, statements, timeline: data.js)
+     #fire         The fire           (hero, intro, gallery: media-data.js, timeline: data.js)
      #responsible  Who was made responsible   ← RESPONSIBLE below
      #power        Who held the power         ← POWER below + law-data.js + who-failed-data.js
      #gap          The gap                    ← GAP below + who-failed-data.js
@@ -107,5 +107,21 @@ window.STORY = {
       ],
     },
     // The trade-off box text comes from LAW.reforms.tradeoff (js/law-data.js)
+  },
+
+
+  /* ---------- Part 5: Conclusion ----------
+     {cite:id1,id2} becomes an (Author, Year) link to sources.html. */
+  conclusion: {
+    paragraphs: [
+      // 1. Answer to the research question
+      "By law, the owners of Wang Fuk Court were responsible for keeping it safe. In practice, power over the works sat with the consultant and contractors they hired, and the power to check those firms sat with government departments. Nobody held both. When the two were separated, every check failed, and the cost fell on the people with the least power: 168 people, from a six-month-old baby to a 98-year-old, including ten domestic workers who had no vote in any owners' meeting {cite:cp24-2026,hkfp-2026-victims}.",
+      // 2. Theory
+      "This is what responsibilization looks like in housing {cite:garland-1996,rose-1996}. When Hong Kong sold its subsidized flats, it handed over the duty to repair them, but not the expertise, information or enforcement power that duty requires. The reforms after the fire move some oversight back to the government, but owners still organize and pay.",
+      // 3. The bigger question
+      "Wang Fuk Court is one of many subsidized estates built in the same decades and now reaching the same age. The question reaches beyond one estate: when a government sells housing to the people who live in it, who should carry the risk of keeping it safe as it ages?",
+    ],
+    closing: "The fire did not happen because owners failed to take responsibility. It happened because they were given responsibility without power.",
+    memorialLink: "Read the names of the 168 →",
   },
 };

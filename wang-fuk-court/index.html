@@ -27,6 +27,7 @@
        #power        Part 2  Who held the power
        #gap          Part 3  The gap
        #realign      Part 4  Realigning?
+       #conclusion   Part 5  Ownership without power
      (Footer: Methods, Theoretical framework, Sources, About, Ethics)
      Most text lives in js/story-data.js, js/data.js, js/law-data.js and js/who-failed-data.js. -->
 <body data-root="" data-page="story">
@@ -41,7 +42,7 @@
   <main id="main">
 
     <!-- =============================================================
-         PART 0. THE FIRE: hero + statements + timeline
+         PART 0. THE FIRE: hero + intro + gallery + timeline
          ============================================================= -->
     <div id="fire" class="part">
 
@@ -49,38 +50,67 @@
            until you scroll past it (main.js adds body.on-hero). -->
       <section id="hero" class="hero" aria-labelledby="hero-title">
         <h1 class="hero__question" id="hero-title">Who was responsible for keeping Wang Fuk Court safe, who actually held power over it, and what happened when the two were separated?</h1>
-        <a class="scroll-cue" href="#statements" aria-label="Scroll to the story">
+        <a class="scroll-cue" href="#intro" aria-label="Scroll to the story">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </section>
 
-      <!-- STATEMENTS: each .statement fills one screen, same type size as the hero.
-           Scrollama fades the active one in. data-cite = citation ids (js/citations.js);
-           main.js turns them into (Author, Year) links. The text inside is the no-JS fallback. -->
-      <section id="statements" aria-label="Key facts">
-        <div class="statement" data-step>
-          <div class="statement__inner">
-            <p>On 26 November 2025, a fire at Wang Fuk Court in Hong Kong killed <span class="ember">168</span> people.</p>
-            <p class="statement__cite" data-cite="cp24-2026"><span class="cite">(<a href="sources.html#cp24-2026">CP24, 2026</a>)</span></p>
+      <!-- INTRO: what happened, for readers who know nothing about the fire.
+           Static HTML so it reads without JS; main.js refreshes the (Author, Year)
+           labels from js/citations.js via data-cite. -->
+      <section id="intro" class="section intro" aria-labelledby="intro-title">
+        <div class="container">
+          <span class="eyebrow">What happened</span>
+          <h2 class="section-title" id="intro-title">The fire at Wang Fuk Court</h2>
+          <p class="intro__lead">Wang Fuk Court <span lang="zh-Hant">宏福苑</span> was a housing estate of eight 31-storey towers in Tai Po, Hong Kong. The government built it in 1983 and sold the flats below market price to lower- and middle-income families <span data-cite="wiki-kwongfuk,ha-property-mgmt"><span class="cite">(<a href="sources.html#wiki-kwongfuk">Wikipedia, n.d.</a>; <a href="sources.html#ha-property-mgmt">Housing Authority, n.d.-b</a>)</span></span>. In 2024, the owners began a HK$330 million renovation and wrapped every tower in bamboo scaffolding and green netting <span data-cite="hkfp-2025-timeline,wfc-archive"><span class="cite">(<a href="sources.html#hkfp-2025-timeline">Hong Kong Free Press, 2025</a>; <a href="sources.html#wfc-archive">Wang Fuk Court Fire Archive, n.d.</a>)</span></span>.</p>
+
+          <ul class="intro__numbers" aria-label="The fire in numbers">
+            <li><span class="intro__num">168</span><span class="intro__label">people died</span><span class="intro__cite"><span data-cite="cp24-2026"><span class="cite">(<a href="sources.html#cp24-2026">CP24, 2026</a>)</span></span></span></li>
+            <li><span class="intro__num">79</span><span class="intro__label">people injured</span><span class="intro__cite"><span data-cite="scmp-2025-injured"><span class="cite">(<a href="sources.html#scmp-2025-injured">South China Morning Post, 2025b</a>)</span></span></span></li>
+            <li><span class="intro__num">7 of 8</span><span class="intro__label">towers burned</span><span class="intro__cite"><span data-cite="standard-2025-ho"><span class="cite">(<a href="sources.html#standard-2025-ho">The Standard, 2025</a>)</span></span></span></li>
+            <li><span class="intro__num">1,800+</span><span class="intro__label">households registered for emergency aid within three days</span><span class="intro__cite"><span data-cite="hkgov-2025-mourns"><span class="cite">(<a href="sources.html#hkgov-2025-mourns">Hong Kong Government, 2025a</a>)</span></span></span></li>
+          </ul>
+
+          <div class="intro__blocks">
+            <section class="intro__block" aria-labelledby="intro-what">
+              <h3 class="intro__block-label" id="intro-what">What happened</h3>
+              <p>On the afternoon of 26 November 2025, a fire started low on one tower. The independent inquiry found it was most likely started by a lit cigarette <span data-cite="scmp-2026-cigarette"><span class="cite">(<a href="sources.html#scmp-2026-cigarette">South China Morning Post, 2026e</a>)</span></span>. It climbed four floors in about two minutes <span data-cite="standard-2026-spread"><span class="cite">(<a href="sources.html#standard-2026-spread">The Standard, 2026g</a>)</span></span>, burned for almost two days and spread to seven of the eight towers. It was Hong Kong’s deadliest fire in decades <span data-cite="kwan-2025-whatweknow"><span class="cite">(<a href="sources.html#kwan-2025-whatweknow">Kwan, 2025</a>)</span></span>.</p>
+            </section>
+            <section class="intro__block" aria-labelledby="intro-why">
+              <h3 class="intro__block-label" id="intro-why">Why it spread so fast</h3>
+              <ul>
+                <li>The green netting on the scaffolding was not fire-retardant, so it carried the fire up every tower <span data-cite="bbc-2025-whatweknow,scmp-2026-checks"><span class="cite">(<a href="sources.html#bbc-2025-whatweknow">BBC News, 2025</a>; <a href="sources.html#scmp-2026-checks">South China Morning Post, 2026b</a>)</span></span>.</li>
+                <li>Foam boards sealed the windows and carried the fire into the flats <span data-cite="scmp-2026-checks"><span class="cite">(<a href="sources.html#scmp-2026-checks">South China Morning Post, 2026b</a>)</span></span>.</li>
+                <li>The fire alarms had been switched off months earlier. Survivors said they heard no alarm <span data-cite="star-2026-donttell"><span class="cite">(<a href="sources.html#star-2026-donttell">The Star, 2026c</a>)</span></span>.</li>
+              </ul>
+              <p class="intro__more"><a href="#cross-section">See how it spread in Part 2 →</a></p>
+            </section>
+            <section class="intro__block" aria-labelledby="intro-left">
+              <h3 class="intro__block-label" id="intro-left">What it left behind</h3>
+              <ul>
+                <li><strong>Loss:</strong> the dead were aged 6 months to 98. They included firefighter Ho Wai-ho and ten domestic workers <span data-cite="cp24-2026,hkfp-2026-victims,singtao-2026-victims"><span class="cite">(<a href="sources.html#cp24-2026">CP24, 2026</a>; <a href="sources.html#hkfp-2026-victims">Hong Kong Free Press, 2026</a>; <a href="sources.html#singtao-2026-victims">Sing Tao Daily, 2026</a>)</span></span>.</li>
+                <li><strong>Grief and help:</strong> flags flew at half-mast, people across Hong Kong signed condolence books, and within three days a support fund for residents reached about HK$1.1 billion <span data-cite="hkgov-2025-mourns"><span class="cite">(<a href="sources.html#hkgov-2025-mourns">Hong Kong Government, 2025a</a>)</span></span>.</li>
+                <li><strong>Blame:</strong> seven people and two companies were charged, including with manslaughter <span data-cite="rthk-2026-charges"><span class="cite">(<a href="sources.html#rthk-2026-charges">RTHK, 2026b</a>)</span></span>. An independent committee held the contractor, the consultant and four government departments responsible, and the Secretary for Housing resigned <span data-cite="dimsum-2026-chief,standard-2026-deficiencies"><span class="cite">(<a href="sources.html#dimsum-2026-chief">Dimsum Daily, 2026a</a>; <a href="sources.html#standard-2026-deficiencies">The Standard, 2026a</a>)</span></span>.</li>
+                <li><strong>Limits on criticism:</strong> a university student who started a petition calling for an independent inquiry was arrested on suspicion of sedition <span data-cite="aljazeera-2025"><span class="cite">(<a href="sources.html#aljazeera-2025">Power, 2025</a>)</span></span>.</li>
+              </ul>
+            </section>
           </div>
-        </div>
-        <div class="statement" data-step>
-          <div class="statement__inner">
-            <p>The estate was 42 years old. Its owners were renovating it themselves.</p>
-            <p class="statement__cite" data-cite="wfc-archive"><span class="cite">(<a href="sources.html#wfc-archive">Wang Fuk Court Fire Archive, n.d.</a>)</span></p>
-          </div>
-        </div>
-        <div class="statement" data-step>
-          <div class="statement__inner">
-            <p>This project asks who was responsible, who had power, and who paid.</p>
-          </div>
+
+          <p class="intro__closing">Investigators asked what went wrong. This project asks who was responsible, who had power, and who paid.</p>
         </div>
       </section>
 
-      <!-- MEDIA BAND: map, photos and video (js/media-data.js → js/media.js).
-           Hidden until at least one item is complete; incomplete items are skipped. -->
-      <section id="media-band" class="media-band" aria-label="Photos and video"
-               data-media="before-map,scaffolding,fire-video,after" hidden></section>
+      <!-- GALLERY: photos and video before, during and after the fire.
+           js/media.js fills [data-gallery] from every item in js/media-data.js that has
+           a "group" ("before" | "during" | "after"); the section hides if none is complete.
+           Clicking a photo opens a lightbox. -->
+      <section id="gallery" class="section gallery" aria-labelledby="gallery-title" hidden>
+        <div class="container">
+          <span class="eyebrow">Gallery</span>
+          <h2 class="section-title" id="gallery-title">Before, during, after</h2>
+          <div class="gallery__groups" data-gallery></div>
+        </div>
+      </section>
 
       <!-- TIMELINE: filled from TIMELINE in js/data.js.
            Key events show first; "Show full timeline" reveals the rest. -->
@@ -165,7 +195,7 @@
           <div id="wf-closing"></div>
         </div>
 
-        <!-- TODO (do not display): Sing Tao Daily headline says the report criticised the Buildings Department
+        <!-- VERIFY (do not display): Sing Tao Daily headline says the report criticised the Buildings Department
              and ICU for shifting supervision responsibility onto residents. Verify wording at
              https://www.stheadline.com/politics/3630442/ before adding. -->
       </div>
@@ -191,12 +221,22 @@
         <div class="proposal" aria-labelledby="proposal-title">
           <span class="eyebrow scaffold">My proposal</span>
           <h3 class="proposal-statement" id="proposal-title">Put power and responsibility back together</h3>
-          <!-- Intro, three cards, summary table and closing line: js/proposal-data.js → buildProposal() in main.js -->
+          <!-- Intro, three cards and summary table: js/proposal-data.js → buildProposal() in main.js -->
           <div id="proposal-root"></div>
         </div>
       </div>
     </section>
 
+    <!-- =============================================================
+         PART 5. CONCLUSION (text: js/story-data.js → STORY.conclusion)
+         ============================================================= -->
+    <section id="conclusion" class="section part conclusion" aria-labelledby="conclusion-title">
+      <div class="container">
+        <span class="eyebrow">Part 5</span>
+        <h2 class="section-title" id="conclusion-title">Ownership without power</h2>
+        <div id="conclusion-body"></div>
+      </div>
+    </section>
   </main>
 
   <div id="site-footer"></div>

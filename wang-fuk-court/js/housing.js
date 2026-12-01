@@ -247,7 +247,7 @@
           ${W.facts.map(f => `<li>${withCite(f)}</li>`).join("")}
         </ul>
 
-        <!-- TODO: verify in a Housing Authority source that Kwong Fuk Estate is still fully public rental housing -->
+        <!-- VERIFY: verify in a Housing Authority source that Kwong Fuk Estate is still fully public rental housing -->
         <figure class="hs-contrast">
           <div class="hs-contrast__cols">
             ${W.contrast.map(c => `
